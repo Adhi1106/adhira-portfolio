@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-ink text-cream font-sans antialiased;
+    overflow-x: hidden;
+    font-feature-settings: "ss01", "cv05";
+  }
+  ::selection {
+    @apply bg-wine/40 text-cream;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #150f13;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#7a2b3a, #2f5fa0);
+    border-radius: 99px;
+    border: 2px solid #150f13;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card surface */
+  .glass {
+    @apply relative rounded-3xl border border-white/10 bg-white/[0.035] backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      0 24px 60px -36px rgba(0, 0, 0, 0.85);
+  }
+  .glass-soft {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.025] backdrop-blur-md;
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.28em] text-mauve;
+  }
+
+  /* Section vertical rhythm */
+  .section {
+    @apply relative mx-auto w-full max-w-6xl px-6 py-24 sm:px-8 md:py-32;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-wine-soft via-cream to-denim-soft bg-clip-text text-transparent;
+  }
+
+  /* Animated chip */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-cream/85 backdrop-blur-sm transition-all duration-300;
+  }
+  .chip:hover {
+    @apply border-wine/50 bg-wine/10 text-cream;
+    transform: translateY(-2px);
+  }
+}
+
+@layer utilities {
+  /* Film grain overlay */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .glow-wine {
+    box-shadow: 0 0 90px -25px rgba(178, 58, 82, 0.55);
+  }
+  .glow-denim {
+    box-shadow: 0 0 90px -25px rgba(91, 139, 208, 0.5);
+  }
+
+  /* Hover sheen used on cards */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.07) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+    pointer-events: none;
+  }
+  .sheen:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
